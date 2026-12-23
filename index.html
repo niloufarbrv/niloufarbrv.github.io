@@ -9,10 +9,10 @@
 <meta name="theme-color" content="#17161a" media="(prefers-color-scheme: dark)">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1f1d22;--mut:#5f5a66;--acc:#a3205a;--line:#dedae2;--soft:#f6f4f7}
+:root{color-scheme:light;--bg:#fff;--ink:#1f1d22;--mut:#5f5a66;--acc:#a3205a;--line:#dedae2;--soft:#f6f4f7;--far:#f7f5f8;--near:#efecf2}
 /* dark mode follows the visitor's browser or system setting */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17161a;--ink:#ebe8ee;--mut:#aaa4b2;--acc:#f590b8;--line:#3a3740;--soft:#222026}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#17161a;--ink:#ebe8ee;--mut:#aaa4b2;--acc:#f590b8;--line:#3a3740;--soft:#222026}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17161a;--ink:#ebe8ee;--mut:#aaa4b2;--acc:#f590b8;--line:#3a3740;--soft:#222026;--far:#1b1a1f;--near:#211f26}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17161a;--ink:#ebe8ee;--mut:#aaa4b2;--acc:#f590b8;--line:#3a3740;--soft:#222026;--far:#1b1a1f;--near:#211f26}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
 .wrap{max-width:900px;margin:auto;padding:0 24px}
@@ -44,8 +44,29 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-block:20px 40px;
 #theme:hover{background:var(--soft);color:var(--acc)}
 #theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #theme .sun,#theme.dark .moon{display:none}#theme.dark .sun{display:block}
+/* pale Toronto skyline behind the page */
+.city{position:fixed;left:0;bottom:0;width:100%;height:max(200px,26.25vw);z-index:-1;pointer-events:none}
+@media(min-width:1100px){.city{-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 470px),#0007 calc(50% - 380px),#0007 calc(50% + 380px),#000 calc(50% + 470px));mask-image:linear-gradient(90deg,#000 calc(50% - 470px),#0007 calc(50% - 380px),#0007 calc(50% + 380px),#000 calc(50% + 470px))}}
+@media print{.city{display:none}}
 </style>
-<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script></head><body><div class="wrap">
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
+<svg class="city" viewBox="0 0 1600 420" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+<path fill="var(--far)" d="M0 420V300h40v-34h46v50h30v-22h52v26h60v-60h44v-30h40v44h50v-70h46v52h36v-86h52v64h44v-98h50v70h40v-46h54v82h44v-120h48v66h46v-44h52v90h50v-70h44v-34h50v78h46v-58h54v44h46v-84h48v72h50v-40h46v66h52v-52h48v38h60v-40h50v62H1600V420Z"/>
+<g fill="var(--near)">
+<path d="M0 420V334h34v-26h44v44h38v68ZM300 420V350h20v70Z"/>
+<!-- CN Tower -->
+<path d="M160 420L172 178H184L196 420ZM154 160Q178 144 202 160L198 173Q178 184 158 173ZM170 150L173 118H183L186 150ZM170 110Q178 104 186 110V119H170ZM175 110L177.500 22H178.500L181 110ZM171 146H185V182H171Z"/>
+<!-- Rogers Centre -->
+<path d="M214 420V384Q222 338 306 332Q390 338 398 384V420Z"/>
+<!-- downtown towers -->
+<path d="M420 420V286h50v134ZM480 420V240h16v-14h34v14h16v180ZM556 420V312h44v108ZM608 420V206h58v214ZM676 420V256h52v164ZM738 420V176h12v-10h44v10h12v244ZM816 420V276h44v144ZM870 420V214l18-18h30l18 18v206ZM946 420V300h50v120Z"/>
+<!-- Royal York -->
+<path d="M1006 420V340h24v-26h18l10-26h36l10 26h18v26h24v80Z"/>
+<!-- L Tower -->
+<path d="M1160 420V250Q1164 206 1206 186V420Z"/>
+<path d="M1218 420V304h48v116ZM1276 420V262h46v158ZM1332 420V326h52v94ZM1394 420V236h50v184ZM1454 420V292h44v128ZM1508 420V340h40v-24h52v104Z"/>
+</g></svg>
+<div class="wrap">
 <nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><button id="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></nav>
 <main>
 <div class="intro" id="about">
