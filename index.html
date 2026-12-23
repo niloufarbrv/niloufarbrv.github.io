@@ -40,8 +40,13 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-block:20px 40px;
 @media(max-width:640px){body{font-size:17px}.intro{grid-template-columns:minmax(0,1fr);padding-top:14px}.photo{width:200px;height:250px;order:-1}h1{font-size:34px}.row{grid-template-columns:minmax(0,1fr)}.news .row{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,summary{display:none}}
-</style></head><body><div class="wrap">
-<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+#theme{margin-left:auto;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#theme:hover{background:var(--soft);color:var(--acc)}
+#theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun,#theme.dark .moon{display:none}#theme.dark .sun{display:block}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script></head><body><div class="wrap">
+<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><button id="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></nav>
 <main>
 <div class="intro" id="about">
 <div><h1>Niloufar Beyranvand</h1>
@@ -93,4 +98,16 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-block:20px 40px;
 <div class="row"><span>2023 – present</span><div><h3>PhD in Computer Science, York University, Toronto</h3><p>Generative AI and NLP, with research on LLM-as-a-Judge methods.</p></div></div>
 <div class="row"><span>2018 – 2021</span><div><h3>Master’s in Electrical Engineering, Amirkabir University of Technology, Tehran</h3><p>Specialized in NLP, with a focus on task-oriented chatbots.</p></div></div>
 </section>
-</main><footer>Niloufar Beyranvand · Last updated December 2026</footer></div></body></html>
+</main><footer>Niloufar Beyranvand · Last updated December 2026</footer></div>
+<script>{
+// The page follows the browser's setting until a visitor picks the other mode with the button.
+const root=document.documentElement,btn=document.getElementById('theme'),sys=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+const sync=()=>{const d=isDark(),l='Switch to '+(d?'light':'dark')+' mode';btn.classList.toggle('dark',d);btn.setAttribute('aria-label',l);btn.title=l;
+ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=root.dataset.theme?(d?'#17161a':'#ffffff'):(m.media.includes('dark')?'#17161a':'#ffffff'))};
+btn.addEventListener('click',()=>{const t=isDark()?'light':'dark',same=(t==='dark')===sys.matches;
+ if(same)delete root.dataset.theme;else root.dataset.theme=t;
+ try{same?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}
+ sync()});
+sys.addEventListener('change',sync);sync();
+}</script></body></html>
