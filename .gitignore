@@ -1,0 +1,6 @@
+# Only the files listed here are ever published
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/photo.jpg
